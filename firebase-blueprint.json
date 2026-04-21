@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "Ingredient": {
+      "title": "Ingredient",
+      "description": "An ingredient or supply item in the restaurant inventory.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the ingredient." },
+        "location": { "type": "string", "enum": ["pantry shelf", "walk-in refrigerator", "supply shelf"], "description": "Where the item is stored." },
+        "quantity": { "type": "number", "description": "Current quantity or weight." },
+        "unit": { "type": "string", "description": "Unit of measurement (kg, lbs, cases, etc.)." },
+        "dateBought": { "type": "string", "format": "date", "description": "Date the item was purchased." },
+        "expiryDate": { "type": "string", "format": "date", "description": "Date the item expires." },
+        "lowStockThreshold": { "type": "number", "description": "Quantity at which the item is considered low." },
+        "uid": { "type": "string", "description": "The user ID of the owner." }
+      },
+      "required": ["name", "location", "quantity", "unit", "uid"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "A recipe in the restaurant's book.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the dish." },
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "amount": { "type": "string" }
+            }
+          }
+        },
+        "instructions": { "type": "string", "description": "Cooking instructions." },
+        "uid": { "type": "string", "description": "The user ID of the owner." }
+      },
+      "required": ["name", "uid"]
+    },
+    "Celebration": {
+      "title": "Celebration",
+      "description": "A major Indian or American celebration.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the celebration." },
+        "date": { "type": "string", "format": "date", "description": "Date of the celebration." },
+        "type": { "type": "string", "enum": ["Indian", "American"], "description": "Type of celebration." },
+        "uid": { "type": "string", "description": "The user ID of the owner." }
+      },
+      "required": ["name", "date", "type", "uid"]
+    },
+    "VanChecklistItem": {
+      "title": "Van Checklist Item",
+      "description": "An item to check for catering events.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the item." },
+        "isChecked": { "type": "boolean", "description": "Whether the item is packed." },
+        "uid": { "type": "string", "description": "The user ID of the owner." }
+      },
+      "required": ["name", "isChecked", "uid"]
+    }
+  },
+  "firestore": {
+    "/ingredients/{ingredientId}": {
+      "schema": "Ingredient",
+      "description": "Collection of inventory items."
+    },
+    "/recipes/{recipeId}": {
+      "schema": "Recipe",
+      "description": "Collection of recipes."
+    },
+    "/celebrations/{celebrationId}": {
+      "schema": "Celebration",
+      "description": "Collection of celebrations."
+    },
+    "/vanChecklist/{itemId}": {
+      "schema": "VanChecklistItem",
+      "description": "Collection of van checklist items."
+    }
+  }
+}
